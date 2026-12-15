@@ -1625,7 +1625,8 @@
           es: "Mantener coherencia visual y clima entre planos distintos, resuelto con pautas previas, repetición de tomas y ajustes en edición.",
           fr: "Préserver la cohérence visuelle et l'ambiance d'un plan à l'autre, grâce à des règles claires en amont, de nouveaux essais et un montage soigné."
         },
-        coverImage: null,
+        youtubeId: "eQjrGvfSZD4",
+        coverImage: "PNGs/ThumbnailAnomaly.png",
         mediaGallery: [],
         tools: ["ChatGPT", "Gemini", "Adobe Firefly", "Suno"],
         relatedCourseCategories: ["General-purpose AI", "AI for Image Generation", "AI for Video Generation", "AI for Music Generation"],
@@ -1691,7 +1692,8 @@
           es: "Equilibrar variedad visual y fluidez entre planos, ajustando el ritmo de corte y el apoyo sonoro.",
           fr: "Allier variété visuelle et fluidité des enchaînements en ajustant le rythme des coupes et le son."
         },
-        coverImage: null,
+        youtubeId: "hd_HpC4ocH8",
+        coverImage: "PNGs/ThumbnailBeyondTheReflection.png",
         mediaGallery: [],
         tools: ["ChatGPT", "Gemini", "Claude", "Pixverse", "Deevid", "Animate", "MyHeritage", "Runway"],
         relatedCourseCategories: ["General-purpose AI", "AI for Video Generation", "AI for Music Generation"],
@@ -3191,6 +3193,7 @@
       const relatedLessons = (project.relatedLessonSlugs || [])
         .map(slug => LESSONS_DATA.find(l => l.slug === slug))
         .filter(Boolean);
+      const projectVideoUrl = project.youtubeId ? `https://www.youtube.com/watch?v=${project.youtubeId}` : "";
 
       return `
         <main class="flex-1">
@@ -3248,13 +3251,38 @@
               <h2 class="font-display text-lg sm:text-xl font-semibold text-textMain">
                 ${cs.galleryHeading}
               </h2>
-              <div class="aspect-video w-full rounded bg-bgSecondary border border-white/[0.08] p-4 sm:p-6 flex items-center justify-center">
-                <div class="editorial-slot w-full h-full rounded flex flex-col items-center justify-center p-6 text-center gap-2">
-                  <span class="font-display text-base font-medium text-textMain">${projTitle}</span>
-                  <span class="font-mono text-xs sm:text-sm text-textSecondary">
-                    ${cs.galleryPlaceholder}
-                  </span>
-                </div>
+              <div class="relative aspect-video w-full rounded bg-bgPrimary border border-white/[0.08] overflow-hidden">
+                ${project.youtubeId ? `
+                  <a
+                    href="${projectVideoUrl}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group absolute inset-0 flex items-center justify-center"
+                    aria-label="Watch ${projTitle} on YouTube"
+                  >
+                    ${project.coverImage ? `
+                      <img
+                        src="${project.coverImage}"
+                        alt="${projTitle} — video thumbnail"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'"
+                      />
+                    ` : ""}
+                    <div class="absolute inset-0 bg-black/25 group-hover:bg-black/40 transition-colors"></div>
+                    <span class="relative z-10 w-16 h-16 rounded-full bg-surface/90 border border-accentPrimary/60 group-hover:border-accentSecondary flex items-center justify-center text-textMain group-hover:scale-105 transition-all">
+                      ${icon("play", "w-6 h-6 ml-0.5 text-accentSecondary")}
+                    </span>
+                  </a>
+                ` : `
+                  <div class="w-full h-full flex items-center justify-center p-6">
+                    <div class="editorial-slot w-full h-full rounded flex flex-col items-center justify-center p-6 text-center gap-2">
+                      <span class="font-display text-base font-medium text-textMain">${projTitle}</span>
+                      <span class="font-mono text-xs sm:text-sm text-textSecondary">${cs.galleryPlaceholder}</span>
+                    </div>
+                  </div>
+                `}
               </div>
             </section>
 
