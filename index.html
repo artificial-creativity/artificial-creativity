@@ -3840,7 +3840,7 @@
                       />
                       <div class="absolute inset-0 bg-black/55"></div>
                     ` : ""}
-                    <div class="editorial-slot relative z-10 w-full h-full rounded flex flex-col items-center justify-center p-6 gap-4 text-center">
+                    <div class="relative z-10 flex items-center justify-center">
                       <button
                         onclick="if ('${lesson.youtubeId || ""}') window.open('https://www.youtube.com/watch?v=${lesson.youtubeId || ""}', '_blank', 'noopener,noreferrer');"
                         class="w-16 h-16 rounded-full bg-surface border border-accentPrimary/50 hover:border-accentSecondary flex items-center justify-center text-textMain hover:scale-105 transition-all"
@@ -3848,9 +3848,6 @@
                       >
                         ${icon("play", "w-6 h-6 ml-0.5 text-accentSecondary")}
                       </button>
-                      <span class="font-mono text-xs text-textSecondary">
-                        ${t.lesson.videoPlaceholder}
-                      </span>
                     </div>
                   </div>
                 `}
