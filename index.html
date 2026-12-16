@@ -3087,10 +3087,8 @@
         <article class="surface-card rounded-md overflow-hidden flex flex-col justify-between group">
           <div>
             <!-- Cover Media Placeholder / Asset -->
-            <${project.projectUrl ? "a" : "div"}
-              ${project.projectUrl
-                ? `href="${project.projectUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${projTitle} project"`
-                : `onclick="navigateTo('project-detail', '${project.slug}')"`}
+            <div
+              onclick="navigateTo('project-detail', '${project.slug}')"
               class="relative aspect-[16/10] bg-bgSecondary border-b border-white/[0.07] overflow-hidden cursor-pointer flex items-center justify-center p-6"
             >
               ${project.coverImage ? `
@@ -3111,21 +3109,15 @@
                   ${project.category}
                 </span>
               </div>
-            </${project.projectUrl ? "a" : "div"}>
+            </div>
 
             <!-- Card Editorial Content -->
             <div class="p-6 sm:p-7 space-y-4">
               <!-- Project Title -->
               <h2 class="font-display text-lg sm:text-xl font-semibold text-textMain group-hover:text-accentSecondary transition-colors">
-                ${project.projectUrl ? `
-                  <a href="${project.projectUrl}" target="_blank" rel="noopener noreferrer">
-                    ${projTitle}
-                  </a>
-                ` : `
-                  <a href="#/${state.locale}/projects/${project.slug}" onclick="event.preventDefault(); navigateTo('project-detail', '${project.slug}');">
-                    ${projTitle}
-                  </a>
-                `}
+                <a href="#/${state.locale}/projects/${project.slug}" onclick="event.preventDefault(); navigateTo('project-detail', '${project.slug}');">
+                  ${projTitle}
+                </a>
               </h2>
 
               <!-- Short Description -->
@@ -3170,25 +3162,13 @@
             <span class="font-mono text-xs text-textSecondary">
               ${project.relatedLessonSlugs ? `${project.relatedLessonSlugs.length} ${t.course.lessonsCountSuffix}` : ""}
             </span>
-            ${project.projectUrl ? `
-              <a
-                href="${project.projectUrl}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
-              >
-                <span>${t.projects.exploreProject}</span>
-                ${icon("arrowRight", "w-3.5 h-3.5")}
-              </a>
-            ` : `
-              <button
-                onclick="navigateTo('project-detail', '${project.slug}')"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
-              >
-                <span>${t.projects.exploreProject}</span>
-                ${icon("arrowRight", "w-3.5 h-3.5")}
-              </button>
-            `}
+            <button
+              onclick="navigateTo('project-detail', '${project.slug}')"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
+            >
+              <span>${t.projects.exploreProject}</span>
+              ${icon("arrowRight", "w-3.5 h-3.5")}
+            </button>
           </div>
         </article>
       `;
@@ -3299,6 +3279,18 @@
                       ${icon("play", "w-6 h-6 ml-0.5 text-accentSecondary")}
                     </span>
                   </a>
+                ` : project.projectUrl ? `
+                  <div class="w-full h-full relative">
+                    ${project.coverImage ? `
+                      <img src="${project.coverImage}" alt="${projTitle}" class="absolute inset-0 w-full h-full object-contain bg-bgPrimary" loading="lazy" />
+                    ` : ""}
+                    <div class="absolute inset-x-0 bottom-0 p-4 sm:p-6 bg-gradient-to-t from-black/90 via-black/55 to-transparent flex justify-center">
+                      <a href="${project.projectUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity">
+                        <span>Open ${projTitle}</span>
+                        ${icon("externalLink", "w-4 h-4")}
+                      </a>
+                    </div>
+                  </div>
                 ` : `
                   <div class="w-full h-full flex items-center justify-center p-6">
                     <div class="editorial-slot w-full h-full rounded flex flex-col items-center justify-center p-6 text-center gap-2">
