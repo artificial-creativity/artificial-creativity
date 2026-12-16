@@ -576,7 +576,7 @@
         },
         youtubeId: "27nB9SwbmmU",
         duration: "45 min",
-        relatedProjectSlugs: []
+        relatedProjectSlugs: ["project-02"]
       },
 
       // AI for Video Generation (7)
@@ -754,7 +754,7 @@
         },
         youtubeId: "xuYMjj5Qmck",
         duration: "18 min",
-        relatedProjectSlugs: ["project-02"]
+        relatedProjectSlugs: ["project-03"]
       },
       {
         id: 7,
@@ -842,7 +842,7 @@
         },
         youtubeId: "8fhZb93KlFQ",
         duration: "17 min",
-        relatedProjectSlugs: ["project-02"]
+        relatedProjectSlugs: ["project-03"]
       },
       {
         id: 8,
@@ -930,7 +930,7 @@
         },
         youtubeId: "0SudwU-4Bu4",
         duration: "12 min",
-        relatedProjectSlugs: ["project-02"]
+        relatedProjectSlugs: ["project-03"]
       },
       {
         id: 9,
@@ -1018,7 +1018,7 @@
         },
         youtubeId: "YlQTSn3qw8E",
         duration: "15 min",
-        relatedProjectSlugs: ["project-02"]
+        relatedProjectSlugs: ["project-03"]
       },
       {
         id: 10,
@@ -1106,7 +1106,7 @@
         },
         youtubeId: "jrNL6nirZRg",
         duration: "3 min",
-        relatedProjectSlugs: ["project-03"]
+        relatedProjectSlugs: ["project-02"]
       },
       {
         id: 11,
@@ -1194,7 +1194,7 @@
         },
         youtubeId: "PQ9Amy76CR8",
         duration: "15 min",
-        relatedProjectSlugs: ["project-02"]
+        relatedProjectSlugs: ["project-03"]
       },
 
       // AI for Music Generation (2)
@@ -1372,7 +1372,7 @@
         },
         youtubeId: "Fa-RfsAdrWs",
         duration: "20 min",
-        relatedProjectSlugs: ["project-03"]
+        relatedProjectSlugs: ["project-02"]
       },
 
       // AI for Software Development (2)
@@ -1565,9 +1565,10 @@
 
     // 7. CENTRALIZED CREATIVE PROJECTS DATA (4 Official Projects)
     const PROJECTS_DATA = [
-      {
+{
         id: 1,
         slug: "project-01",
+        projectUrl: null,
         category: "Short Film",
         title: {
           en: "Anomaly",
@@ -1632,9 +1633,10 @@
         relatedCourseCategories: ["General-purpose AI", "AI for Image Generation", "AI for Video Generation", "AI for Music Generation"],
         relatedLessonSlugs: ["lesson-01", "lesson-03", "lesson-05", "lesson-12"]
       },
-      {
-        id: 3,
-        slug: "project-03",
+{
+        id: 2,
+        slug: "project-02",
+        projectUrl: "https://artificial-creativity.github.io/the-radiance-of-darkness/",
         category: "Manga",
         title: {
           en: "The Radiance of Darkness",
@@ -1693,15 +1695,15 @@
           fr: "Conserver l'apparence des personnages et le contraste lumineux d'une case à l'autre grâce à des repères clairs et une relecture globale."
         },
         coverImage: "PNGs/ThumbnailTheRadianceOfDarkness.png",
-        externalUrl: "https://artificial-creativity.github.io/the-radiance-of-darkness/",
         mediaGallery: [],
         tools: ["ChatGPT", "Gemini", "Claude", "FL Studio", "Flow"],
-        relatedCourseCategories: ["General-purpose AI", "AI for Image Generation", "AI for Video Generation"],
+        relatedCourseCategories: ["General-purpose AI", "AI for Image Generation"],
         relatedLessonSlugs: ["lesson-01", "lesson-02", "lesson-03", "lesson-10", "lesson-13"]
       },
-      {
-        id: 2,
-        slug: "project-02",
+{
+        id: 3,
+        slug: "project-03",
+        projectUrl: null,
         category: "Video Production",
         title: {
           en: "Beyond the Reflection",
@@ -1766,9 +1768,10 @@
         relatedCourseCategories: ["General-purpose AI", "AI for Video Generation", "AI for Music Generation"],
         relatedLessonSlugs: ["lesson-01", "lesson-02", "lesson-03", "lesson-06", "lesson-07", "lesson-08", "lesson-09", "lesson-11"]
       },
-      {
+{
         id: 4,
         slug: "project-04",
+        projectUrl: "https://artificial-creativity.github.io/sparkup/",
         category: "App Development",
         title: {
           en: "SparkUp",
@@ -1827,7 +1830,6 @@
           fr: "Débugger des états inattendus et cadrer le périmètre en testant par petites étapes et en lisant les logs."
         },
         coverImage: "PNGs/ThumbnailSparkUp.png",
-        externalUrl: "https://artificial-creativity.github.io/sparkup/",
         mediaGallery: [],
         tools: ["ChatGPT", "Gemini", "Claude", "Replit"],
         relatedCourseCategories: ["General-purpose AI", "AI for programming and coding"],
@@ -3080,17 +3082,13 @@
       const numFormatted = String(project.id).padStart(2, "0");
       const projTitle = getLocalizedText(project.title, t.projects.projectTitlePlaceholder);
       const projDesc = getLocalizedText(project.shortDescription, t.projects.projectDescPlaceholder);
-      const projectHref = project.externalUrl || `#/${state.locale}/projects/${project.slug}`;
-      const projectClick = project.externalUrl
-        ? `window.open('${project.externalUrl}', '_blank', 'noopener,noreferrer')`
-        : `navigateTo('project-detail', '${project.slug}')`;
 
       return `
         <article class="surface-card rounded-md overflow-hidden flex flex-col justify-between group">
           <div>
             <!-- Cover Media Placeholder / Asset -->
             <div
-              onclick="${projectClick}"
+              onclick="navigateTo('project-detail', '${project.slug}')"
               class="relative aspect-[16/10] bg-bgSecondary border-b border-white/[0.07] overflow-hidden cursor-pointer flex items-center justify-center p-6"
             >
               ${project.coverImage ? `
@@ -3117,7 +3115,7 @@
             <div class="p-6 sm:p-7 space-y-4">
               <!-- Project Title -->
               <h2 class="font-display text-lg sm:text-xl font-semibold text-textMain group-hover:text-accentSecondary transition-colors">
-                <a href="${projectHref}" ${project.externalUrl ? 'target="_blank" rel="noopener noreferrer"' : `onclick="event.preventDefault(); ${projectClick};"`}>
+                <a href="#/${state.locale}/projects/${project.slug}" onclick="event.preventDefault(); navigateTo('project-detail', '${project.slug}');">
                   ${projTitle}
                 </a>
               </h2>
@@ -3164,13 +3162,25 @@
             <span class="font-mono text-xs text-textSecondary">
               ${project.relatedLessonSlugs ? `${project.relatedLessonSlugs.length} ${t.course.lessonsCountSuffix}` : ""}
             </span>
-            <button
-              onclick="${projectClick}"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
-            >
-              <span>${t.projects.exploreProject}</span>
-              ${icon("arrowRight", "w-3.5 h-3.5")}
-            </button>
+            ${project.projectUrl ? `
+              <a
+                href="${project.projectUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
+              >
+                <span>${t.projects.exploreProject}</span>
+                ${icon("arrowRight", "w-3.5 h-3.5")}
+              </a>
+            ` : `
+              <button
+                onclick="navigateTo('project-detail', '${project.slug}')"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-medium text-bgPrimary bg-gradient-to-r from-accentPrimary to-accentSecondary hover:opacity-95 transition-opacity"
+              >
+                <span>${t.projects.exploreProject}</span>
+                ${icon("arrowRight", "w-3.5 h-3.5")}
+              </button>
+            `}
           </div>
         </article>
       `;
