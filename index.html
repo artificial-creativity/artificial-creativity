@@ -3087,8 +3087,10 @@
         <article class="surface-card rounded-md overflow-hidden flex flex-col justify-between group">
           <div>
             <!-- Cover Media Placeholder / Asset -->
-            <div
-              onclick="navigateTo('project-detail', '${project.slug}')"
+            <${project.projectUrl ? "a" : "div"}
+              ${project.projectUrl
+                ? `href="${project.projectUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${projTitle} project"`
+                : `onclick="navigateTo('project-detail', '${project.slug}')"`}
               class="relative aspect-[16/10] bg-bgSecondary border-b border-white/[0.07] overflow-hidden cursor-pointer flex items-center justify-center p-6"
             >
               ${project.coverImage ? `
@@ -3109,15 +3111,21 @@
                   ${project.category}
                 </span>
               </div>
-            </div>
+            </${project.projectUrl ? "a" : "div"}>
 
             <!-- Card Editorial Content -->
             <div class="p-6 sm:p-7 space-y-4">
               <!-- Project Title -->
               <h2 class="font-display text-lg sm:text-xl font-semibold text-textMain group-hover:text-accentSecondary transition-colors">
-                <a href="#/${state.locale}/projects/${project.slug}" onclick="event.preventDefault(); navigateTo('project-detail', '${project.slug}');">
-                  ${projTitle}
-                </a>
+                ${project.projectUrl ? `
+                  <a href="${project.projectUrl}" target="_blank" rel="noopener noreferrer">
+                    ${projTitle}
+                  </a>
+                ` : `
+                  <a href="#/${state.locale}/projects/${project.slug}" onclick="event.preventDefault(); navigateTo('project-detail', '${project.slug}');">
+                    ${projTitle}
+                  </a>
+                `}
               </h2>
 
               <!-- Short Description -->
